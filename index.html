@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glover Labs — Founding GTM Work Product | Leo Thornton</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 11pt;
+      background-color: #0a0a0b;
+      color: #c8d4dc;
+      line-height: 1.6;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0d1f2d 0%, #091520 60%, #060e18 100%);
+      border-bottom: 2px solid #00d2ff;
+      padding: 52px 48px 40px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero-label {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #00d2ff;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 24pt;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      font-size: 13pt;
+      font-weight: 400;
+      color: #7ecfff;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+      font-size: 9pt;
+      color: #5a7a8a;
+      border-top: 1px solid #1a3040;
+      padding-top: 18px;
+    }
+
+    .hero-meta span strong { color: #8aaabb; font-weight: 600; }
+
+    /* CONTENT */
+    .content {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 48px 64px;
+    }
+
+    section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid #162530;
+    }
+
+    .section-label {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #00d2ff;
+      margin-bottom: 5px;
+    }
+
+    h3 {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    p { margin-bottom: 10px; }
+
+    strong { color: #ffffff; font-weight: 600; }
+
+    /* METRIC ROW */
+    .metric-row {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0 24px;
+      flex-wrap: wrap;
+    }
+
+    .metric {
+      background: #0d1a24;
+      border: 1px solid #1e3a4a;
+      border-top: 2px solid #00d2ff;
+      border-radius: 4px;
+      padding: 16px 24px;
+      min-width: 150px;
+      text-align: center;
+    }
+
+    .metric-value {
+      font-size: 22pt;
+      font-weight: 700;
+      color: #00d2ff;
+      display: block;
+      line-height: 1;
+    }
+
+    .metric-label {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5a7a8a;
+      margin-top: 6px;
+      display: block;
+      line-height: 1.4;
+    }
+
+    /* CALLOUT */
+    .callout {
+      background: #0c1820;
+      border-left: 3px solid #00d2ff;
+      border-radius: 0 4px 4px 0;
+      padding: 16px 20px;
+      margin: 18px 0;
+    }
+
+    .callout-title {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #00d2ff;
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    .callout p { color: #a8c0cc; margin: 0; font-size: 10.5pt; }
+
+    .callout-amber { border-left-color: #f0a040; }
+    .callout-amber .callout-title { color: #f0a040; }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 10pt;
+    }
+
+    thead tr { background: #0c1e2c; }
+
+    th {
+      padding: 11px 13px;
+      text-align: left;
+      color: #00d2ff;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      border-bottom: 2px solid #00d2ff;
+    }
+
+    td {
+      padding: 11px 13px;
+      border-bottom: 1px solid #162530;
+      vertical-align: top;
+      color: #b8ccd4;
+    }
+
+    tr:nth-child(even) td { background: #0b1820; }
+
+    /* 3-COLUMN GRID */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    @media (max-width: 700px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .grid-card {
+      background: #0c1820;
+      border: 1px solid #1a3040;
+      border-radius: 4px;
+      padding: 18px;
+    }
+
+    .card-title {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #00d2ff;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .grid-card p { font-size: 9.5pt; color: #8aaabb; margin: 0; line-height: 1.5; }
+
+    /* ORDERED/UNORDERED LIST */
+    ol, ul { padding-left: 20px; margin: 10px 0; }
+    li { margin-bottom: 8px; color: #b8ccd4; }
+
+    /* FOOTER */
+    .footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 48px;
+      border-top: 2px solid #162530;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-name {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .footer-title {
+      font-size: 9pt;
+      color: #5a7a8a;
+      margin-top: 3px;
+    }
+
+    .footer-right { text-align: right; }
+
+    .footer-right a {
+      color: #00d2ff;
+      text-decoration: none;
+      font-size: 10pt;
+    }
+
+    .footer-right a:hover { text-decoration: underline; }
+
+    .footer-version {
+      font-size: 7.5pt;
+      color: #2a4050;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">Strategic Work Product — Founding GTM Leader</div>
+    <h1>Bridging AI-Native Velocity<br>with Fortune 500 Procurement</h1>
+    <h2>The Glover Labs GTM Activation Framework</h2>
+    <div class="hero-meta">
+      <span><strong>Author:</strong> Leo Thornton</span>
+      <span><strong>Date:</strong> May 15, 2026</span>
+      <span><strong>Context:</strong> Founding GTM Leader Requisition</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- 01 THESIS -->
+    <section>
+      <div class="section-label">01 — Executive Thesis</div>
+      <h3>The 9-Month Trap</h3>
+
+      <div class="metric-row">
+        <div class="metric">
+          <span class="metric-value">120+</span>
+          <span class="metric-label">PRs / Month<br>Glover Ship Rate</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">9–18</span>
+          <span class="metric-label">Month Cycles<br>FSI Procurement</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">67%</span>
+          <span class="metric-label">Cycle Compression<br>Proven at Cutover</span>
+        </div>
+      </div>
+
+      <p>Glover Labs represents a generational shift in legacy modernization. The commercial bottleneck is not proving the technology works — it is clearing the InfoSec and Compliance blockade that sits between the demo and the signed SOW in every regulated enterprise.</p>
+
+      <div class="callout">
+        <div class="callout-title">Core GTM Insight</div>
+        <p>The Founding GTM Leader's job is to stop selling the mechanism (Agentic AI) and start selling the mitigation (Deterministic Risk Control). Three parallel systems make this happen: procurement language, hyperscaler funding, and SI channel activation.</p>
+      </div>
+    </section>
+
+    <!-- 02 CISO MATRIX -->
+    <section>
+      <div class="section-label">02 — CISO / CIO Translation Matrix</div>
+      <h3>What They Hear vs. What We Say</h3>
+      <p>Every feature that excites an engineer triggers a fear response in a banking CISO. The matrix below translates Glover's technical architecture into procurement-safe language — deployed before the security team ever sees the product.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>What Glover Builds</th>
+            <th>What the CISO Hears</th>
+            <th>What We Say</th>
+            <th>Procurement Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Agentic Figure-8 Loops</strong></td>
+            <td>Unpredictable AI autonomously modifying production COBOL</td>
+            <td><strong>Deterministic Mapping Protocol.</strong> Closed-loop spec layer — every output cross-referenced against system logs.</td>
+            <td><strong>Control.</strong> AI framed as a mapping engine, not an actor.</td>
+          </tr>
+          <tr>
+            <td><strong>Living Spec</strong></td>
+            <td>Dynamic document changing without human oversight</td>
+            <td><strong>Immutable Knowledge Ledger.</strong> Version-controlled, audit-ready capture of institutional knowledge.</td>
+            <td><strong>Auditability.</strong> Institutional knowledge preserved before retirement cycles begin.</td>
+          </tr>
+          <tr>
+            <td><strong>VPC-Native Deployment</strong></td>
+            <td>Cloud connection = data exfiltration risk</td>
+            <td><strong>Zero-Egress Air-Gapped Execution.</strong> Glover runs entirely within the customer perimeter. No raw code or PII leaves the bank.</td>
+            <td><strong>Sovereignty.</strong> Bypasses 90% of the standard security review.</td>
+          </tr>
+          <tr>
+            <td><strong>Deterministic Extraction</strong></td>
+            <td>LLM analysis of legacy code = hallucination risk</td>
+            <td><strong>Zero-Hallucination Verification.</strong> Deterministic extraction ensures 100% functional equivalence between legacy and modernized output.</td>
+            <td><strong>Accuracy.</strong> Eliminates the hallucination fear that kills AI projects in regulated environments.</td>
+          </tr>
+          <tr>
+            <td><strong>Forward Deployed Engineers</strong></td>
+            <td>Consultants with full mainframe access</td>
+            <td><strong>Technical Integration Pods.</strong> Elite architects embedded under the bank's existing IAM and access protocols.</td>
+            <td><strong>Trust.</strong> Palantir-style model banks already approve.</td>
+          </tr>
+          <tr>
+            <td><strong>Continuous Sprint Delivery</strong></td>
+            <td>Uncontrolled changes without SOX sign-off</td>
+            <td><strong>Audit-Ready Output Protocol.</strong> Every sprint generates human-readable change logs aligned to SOX/OCC documentation standards.</td>
+            <td><strong>Liability Shield.</strong> Procurement demonstrates auditability to internal audit before go-live.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <div class="callout-title">Deployment Play: CISO Pre-Emption</div>
+        <p>The Founding GTM Leader deploys a 1-page Glover Security Primer — derived from this matrix — <strong>before</strong> the first technical POC. This removes the "let me run this by my security team" objection before it forms, compressing the standard 3–9 month InfoSec review to under 30 days.</p>
+      </div>
+    </section>
+
+    <!-- 03 SI ACTIVATION -->
+    <section>
+      <div class="section-label">03 — SI Channel Activation</div>
+      <h3>The Systems Integrator Paradox — and How to Resolve It</h3>
+      <p>SIs are simultaneously Glover's biggest threat and biggest accelerant. The Founding GTM Leader maps and exploits this distinction from Day 1.</p>
+
+      <div class="callout callout-amber">
+        <div class="callout-title">The Paradox</div>
+        <p>Traditional SI firms generate billions annually in legacy assessment and modernization services. A platform that automates what they charge for creates a structural conflict — unless the GTM architecture positions Glover as an accelerant to SI delivery, not a replacement for it.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="grid-card">
+          <div class="card-title">SI Net-Beneficiaries</div>
+          <p>Firms without large legacy assessment revenue: <strong>Deloitte FSI Modernization Practice, Accenture Cloud First.</strong> They want Glover to accelerate delivery, not replace it. These are Day 61–90 referral partners.</p>
+        </div>
+        <div class="grid-card">
+          <div class="card-title">SI Net-Threats</div>
+          <p>Firms where legacy assessment IS the margin: <strong>IBM Consulting, DXC Technology.</strong> Approach through their cloud migration leads — not their legacy practice heads — where the incentive structure aligns.</p>
+        </div>
+        <div class="grid-card">
+          <div class="card-title">Activation Play</div>
+          <p>Net-beneficiary SIs already have the trusted relationships inside Fortune 1000 banks. Glover becomes the platform they sell on top of. Their distribution channel compresses the relationship-building phase from 12 months to 60 days.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 HYPERSCALER -->
+    <section>
+      <div class="section-label">04 — Budget Bypass</div>
+      <h3>Hyperscaler Migration Funding — The Procurement Shortcut</h3>
+      <p>Glover's VPC-native deployment is not just a security feature — it is a commercial unlock. By routing the first engagements through hyperscaler migration programs, the Founding GTM Leader sidesteps banking IT procurement (9–18 months) entirely.</p>
+
+      <div class="grid-3">
+        <div class="grid-card">
+          <div class="card-title">AWS MAP Eligibility</div>
+          <p>Glover qualifies as an upstream context layer for AWS Migration Acceleration Program funding. AWS subsidizes PoC costs when the workload migration produces net-new cloud compute. COBOL modernization drives this directly.</p>
+        </div>
+        <div class="grid-card">
+          <div class="card-title">GCP ISV Springboard</div>
+          <p>Google Cloud's equivalent program provides co-sell support and funding for ISVs enabling enterprise workload migration. Glover's legacy ingestion capability maps directly to GCP's enterprise modernization priority.</p>
+        </div>
+        <div class="grid-card">
+          <div class="card-title">The Outcome</div>
+          <p>The hyperscaler AM becomes an internal champion. PoC costs are subsidized by cloud budget — not the bank's IT budget. Procurement compresses from 18 months to 60–90 days.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 90-DAY BRIDGE -->
+    <section>
+      <div class="section-label">05 — Execution Plan</div>
+      <h3>First 90 Days</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Focus</th>
+            <th>Owner</th>
+            <th>Target Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Days 1–30</strong></td>
+            <td>Map top 5 FSI design partner accounts. Deploy CISO Security Primer before first POC. Identify SI paradox — document net-beneficiaries vs. threats.</td>
+            <td>Leo + Ben</td>
+            <td>Procurement language in market before first technical evaluation begins.</td>
+          </tr>
+          <tr>
+            <td><strong>Days 31–60</strong></td>
+            <td>Activate AWS / GCP MAP co-sell motion. Position Glover as upstream context layer unlocking cloud compute migration. Route PoC funding through hyperscaler migration budgets — bypassing banking IT procurement entirely.</td>
+            <td>Leo + Hyperscaler AMs</td>
+            <td>First co-sell agreement executed. PoC costs subsidized by cloud provider budget.</td>
+          </tr>
+          <tr>
+            <td><strong>Days 61–90</strong></td>
+            <td>Close 2 design partner agreements. Stand up first GSI referral motion with net-beneficiary firms (Accenture FSI, Deloitte Modernization Practice). Document the repeatable playbook.</td>
+            <td>Leo + Ben / Sid</td>
+            <td>Signed design partners. GTM Playbook v1.0 ready for Series A scale.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 06 3-SYSTEM ENGINE -->
+    <section>
+      <div class="section-label">06 — Commercial Architecture</div>
+      <h3>The 3-System Engine</h3>
+      <p>Closing Glover's first 5 design partners requires three systems running simultaneously — not sequentially.</p>
+      <ol>
+        <li><strong>Procurement Language:</strong> The CISO Translation Matrix, deployed before the first demo, pre-empts the 3–9 month InfoSec review before it triggers.</li>
+        <li><strong>Hyperscaler Funding Activation:</strong> AWS MAP and GCP Springboard route PoC costs through cloud budgets, removing the banking IT procurement cycle as the gating factor.</li>
+        <li><strong>SI Channel Architecture:</strong> Net-beneficiary SIs become the distribution layer into accounts that already trust them — compressing the relationship-building phase from 12 months to 60 days.</li>
+      </ol>
+      <div class="callout">
+        <div class="callout-title">Proven Precedent</div>
+        <p>These three systems, deployed in sequence, compress the Fortune 1000 sales cycle from 18 months to under 90 days — the same architecture executed at Cutover, where hyperscaler-funded technical enablement reduced FSI deal velocity by 67%.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <div class="footer-name">Leo Thornton</div>
+      <div class="footer-title">Enterprise Alliances &amp; Cloud GTM &nbsp;|&nbsp; Former AWS</div>
+    </div>
+    <div class="footer-right">
+      <a href="mailto:leondrus.thornton@gmail.com">leondrus.thornton@gmail.com</a>
+      <div class="footer-version">Glover Labs GTM Work Product — v1.1 — May 2026</div>
+    </div>
+  </div>
+
+</body>
+</html>
